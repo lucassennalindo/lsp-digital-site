@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>• LSP Digital</title>
+  <meta name="description" content="Direito Digital aplicado: privacidade, anonimização responsável, segurança da informação, laboratório digital, canal .onion e IA JAI." />
+
+  <style>
+    :root{
+      --bg0:#050507;
+      --bg1:#0a0a0d;
+      --card: rgba(255,255,255,.05);
+      --line: rgba(255,255,255,.10);
+      --text:#f5f5f5;
+      --muted:#b7b7be;
+      --red:#ff2a2a;
+      --red2:#b51212;
+      --glow: rgba(255,42,42,.22);
+      --shadow: rgba(255,42,42,.18);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 18% 8%, var(--glow), transparent 60%),
+        radial-gradient(720px 480px at 85% 0%, rgba(255,42,42,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Grid “digital” */
+    .bg-grid{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      opacity:.33;
+      background-image:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 50% 16%, #000 0%, transparent 62%);
+      -webkit-mask-image: radial-gradient(circle at 50% 16%, #000 0%, transparent 62%);
+      z-index:0;
+    }
+
+    /* Partículas / rede (opcional, leve) */
+    #fx{
+      position: fixed;
+      inset: 0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.95;
+    }
+
+    .wrap{
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 92%);
+      margin: 0 auto;
+      padding: 22px 0 34px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:var(--red);
+      box-shadow:0 0 14px rgba(255,42,42,.7);
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a{
+      color: var(--muted);
+      text-decoration:none;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .08em;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+      transition: transform .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .nav a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,42,42,.45);
+      color: var(--text);
+    }
+
+    .hero{
+      margin-top: 14px;
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(680px 380px at 20% 0%, rgba(255,42,42,.18), transparent 58%),
+        rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(0,0,0,.20);
+    }
+    .pulse{
+      width:8px;height:8px;border-radius:999px;
+      background: var(--red);
+      box-shadow: 0 0 12px rgba(255,42,42,.7);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); opacity: .85; }
+      50%{ transform: scale(1.55); opacity: 1; }
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 4.2vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle{
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.8vw, 18px);
+      line-height: 1.65;
+      max-width: 980px;
+    }
+
+    .cta{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      align-items:center;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      text-decoration:none;
+      font-weight: 900;
+      letter-spacing: .02em;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, filter .15s ease;
+      user-select: none;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,42,42,.45);
+      box-shadow: 0 18px 40px var(--shadow);
+      filter: brightness(1.06);
+    }
+    .btn.primary{
+      background: linear-gradient(180deg, var(--red), var(--red2));
+      border-color: rgba(255,42,42,.55);
+      color: #120202;
+      box-shadow: 0 18px 40px rgba(255,42,42,.20);
+    }
+    .btn.primary:hover{ filter: brightness(1.08); }
+
+    .icon svg{
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      transition: transform .25s ease, filter .25s ease;
+    }
+    .btn:hover .icon svg{
+      transform: scale(1.15) rotate(-3deg);
+      filter: drop-shadow(0 0 6px rgba(255,42,42,.6));
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card{
+      grid-column: span 12;
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: rgba(255,42,42,.95);
+    }
+
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .two{ grid-column: span 6; }
+
+    .list{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .callout{
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,42,42,.22);
+      background: rgba(255,42,42,.08);
+      color: #ffd6d6;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .mini-note{
+      margin-top: 10px;
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    code.inline{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 2px 6px;
+      border-radius: 10px;
+      color: #ffd0d0;
+      font-weight: 900;
+    }
+
+    footer{
+      margin-top: 18px;
+      padding: 18px 0 8px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: #9ca3af;
+      font-size: 13px;
+      text-align:center;
+    }
+
+    @media (max-width: 900px){
+      .two{ grid-column: span 12; }
+      .nav{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+  <canvas id="fx"></canvas>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>LSP Digital</span>
+      </div>
+
+      <div class="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#onion">.onion</a>
+        <a href="#mensagens">Mensagens</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#jai">JAI</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#limites">Limites</a>
+      </div>
+    </div>
+
+    <section class="hero" id="sobre">
+      <span class="badge"><span class="pulse"></span> privacidade • segurança • direito digital aplicado</span>
+
+<h1>LSP - Assitência Jurídica / Desenvolvimento e Manipulação de Software.</h1>
+<h2>Destaque em Automação.</h2>
+<p>"O ser humnao é como um tela em branco que é preenchida por suas influências e experiência." (John Locke)</P>
+      <p class="subtitle">
+        Projeto independente que funciona como uma plataforma digital e um laboratório prático de <strong>Direito Digital</strong>,
+        com foco em <strong>privacidade</strong>, <strong>anonimização responsável</strong>, <strong>segurança da informação</strong>
+        e <strong>governança de dados</strong>. Aqui, os princípios jurídicos são testados na arquitetura: minimização, controle,
+        transparência e prevenção de riscos.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/5555981112282" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <!-- WhatsApp -->
+            <svg viewBox="0 0 32 32"><path d="M16 2C8.3 2 2 8.1 2 15.6c0 2.8.8 5.4 2.3 7.7L2 30l7-2.2c2.2 1.2 4.7 1.8 7.2 1.8 7.7 0 14-6.1 14-13.6S23.7 2 16 2z"/></svg>
+          </span>
+          WhatsApp
+        </a>
+
+        <a class="btn" href="https://github.com/lucassennalindo" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <!-- GitHub -->
+            <svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.6-1.5-1.4-1.9-1.4-1.9-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.8 4 18.8 4.3 18.8 4.3c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1 .8 2v3c0 .3.2.7.8.6A11.6 11.6 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+          </span>
+          GitHub
+        </a>
+
+        <a class="btn" href="https://www.instagram.com/lsp.assistenciajuridica.2004" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <!-- Instagram -->
+            <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          </span>
+          Instagram LSP
+        </a>
+
+        <a class="btn" href="https://www.instagram.com/lucas.senna.2004" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <!-- Instagram (reutilizando) -->
+            <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          </span>
+          Instagram Pessoal
+        </a>
+
+        <a class="btn" href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <!-- LinkedIn -->
+            <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 0 .02 5 2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zm7 0h3.8v1.6h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.7V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4z"/></svg>
+          </span>
+          LinkedIn
+        </a>
+      </div>
+
+      <div class="callout">
+        “Direito Digital aplicado na arquitetura”: minimização de dados, privacidade por design, controle de acesso,
+        rastros digitais e responsabilidade técnica — com consciência de limites legais e éticos.
+      </div>
+
+      <p class="mini-note">
+        Nota: o link do LinkedIn acima é de configuração interna; quando você tiver o link público do perfil, é só trocar.
+      </p>
+	<p                                                                </p>
+
+	
+	<p> A LSP opera a partir de um laboratório digital isolado,
+        utilizando máquina virtual Kali Linux com disco completamente criptografado,
+        executada sobre um host Pop!_OS em kernel Linux, dentro de uma sub-rede Wi-Fi
+        privada e oculta, protegida por uma rede principal segmentada.
+        Todo o ambiente é desenhado para reduzir ao máximo a superfície de ataque
+        e preservar o anonimato de quem acessa este serviço, bem como, somos totalmente
+        adeptos a privacidade .onion desde que usada da forma correta.</p>
+
+
+    </section>
+
+    <section class="grid">
+      <article class="card two" id="onion">
+        <h2>Canal de comunicação anônimo (.onion)</h2>
+        <p>
+          O coração do projeto é um site acessível via rede Tor (<strong>.onion</strong>), projetado para permitir comunicação
+          com forte redução de rastros digitais e com <strong>mínima coleta de dados</strong>. O objetivo é oferecer um canal
+          seguro de contato para situações sensíveis, orientação informacional e escuta sem exposição desnecessária.
+        </p>
+        <ul class="list">
+          <li>Envio de mensagens com foco em anonimização responsável</li>
+          <li>Evita trackers e dependência de plataformas tradicionais</li>
+          <li>Decisão técnica (não marketing) para privacidade real</li>
+          <li><strong>Sem promessa de anonimato absoluto</strong> — compromisso com limites legais e éticos</li>
+        </ul>
+      </article>
+
+      <article class="card two" id="mensagens">
+        <h2>Sistema de mensagens seguro</h2>
+        <p>
+          Sistema próprio em formato de bate-papo, pensado para simplicidade e controle. Mantém histórico e contexto sem
+          depender de WhatsApp/Instagram/e-mail tradicional, reforçando governança da informação e controle de acesso.
+        </p>
+        <ul class="list">
+          <li>Mensagens registradas localmente em estrutura isolada</li>
+          <li>Sem indexação pública e sem compartilhamento com terceiros</li>
+          <li>Acesso restrito ao operador do sistema</li>
+          <li>Base para estudo de sigilo, responsabilidade e retenção</li>
+        </ul>
+      </article>
+
+      <article class="card" id="laboratorio">
+        <h2>Laboratório digital</h2>
+        <p>
+          O laboratório digital é o núcleo técnico e experimental do projeto. Foi construído para permitir
+          <strong>testes controlados</strong>, <strong>isolamento</strong> e <strong>análise real de riscos digitais</strong>,
+          com foco <strong>defensivo</strong>, preventivo e juridicamente consciente. Não é um espaço de ataque; é um ambiente
+          de compreensão técnica: entender como sistemas funcionam, onde falham e quais são as implicações dessas falhas.
+        </p>
+
+        <p style="margin-top:12px;">
+          <strong>Arquitetura e isolamento:</strong> uso de máquinas virtuais, redes segmentadas/sub-redes e separação por finalidade
+          para reduzir superfície de risco e evitar contaminação entre ambientes.
+        </p>
+
+        <ul class="list">
+          <li>Segmentação de rede e sub-redes para controle de tráfego e exposição</li>
+          <li>Ambientes isolados (VMs) para testes sem risco ao sistema principal</li>
+          <li>Estudo de metadados, rastreabilidade e mecanismos de privacidade</li>
+          <li>Análise de falhas de configuração e vulnerabilidades comuns (visão defensiva)</li>
+          <li>Reflexão jurídica contínua: minimização, segurança, dever de cuidado e prevenção de danos</li>
+        </ul>
+
+        <p class="mini-note">
+          Em termos de Direito Digital, o laboratório funciona como um “campo de prova” de <strong>privacy by design</strong>,
+          <strong>privacy by default</strong> e governança da informação: decisões técnicas com leitura jurídica.
+        </p>
+      </article>
+
+      <article class="card two" id="jai">
+        <h2>Inteligência Artificial — JAI (2021)</h2>
+        <p>
+          A JAI é uma IA/assistente virtual desenvolvida ainda no ensino médio (2021), programada em C#, com foco em automação
+          e apoio à análise e decisão. Foi criada para reconhecer comandos de voz e executar ações locais no sistema,
+          com ênfase em <strong>controle</strong>, <strong>responsabilidade</strong> e <strong>redução de riscos</strong>.
+        </p>
+        <ul class="list">
+          <li>IA de apoio: organiza informações e auxilia a reflexão</li>
+          <li>Humano no centro da decisão (não substitui pessoas)</li>
+          <li>Princípio: tecnologia deve reduzir danos, não ampliá-los</li>
+          <li>Diálogo com LGPD (governança, limites e decisões automatizadas)</li>
+        </ul>
+      </article>
+
+      <article class="card two" id="servicos">
+        <h2>Serviços</h2>
+        <p>
+          Serviços com foco em estrutura, presença e segurança básica — aplicando prática técnica com responsabilidade.
+        </p>
+        <ul class="list">
+          <li>Criação de site institucional (1 página) com identidade digital</li>
+          <li>Organização e presença digital (links, perfis, estrutura e credibilidade)</li>
+          <li>Configuração de rede/Wi-Fi e segmentação (rede convidado, organização e higiene)</li>
+          <li>Suporte técnico e manutenção (performance, organização, boas práticas)</li>
+          <li>Orientação em segurança digital básica (senhas, 2FA, backups, higiene digital)</li>
+        </ul>
+
+        <div class="cta" style="margin-top:14px;">
+          <a class="btn primary" href="https://wa.me/5555981112282" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 2C8.3 2 2 8.1 2 15.6c0 2.8.8 5.4 2.3 7.7L2 30l7-2.2c2.2 1.2 4.7 1.8 7.2 1.8 7.7 0 14-6.1 14-13.6S23.7 2 16 2z"/></svg>
+            </span>
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </article>
+
+      <article class="card" id="limites">
+        <h2>Compromisso ético e legal</h2>
+        <p>
+          Este projeto é uma iniciativa tecnológica e informacional. <strong>Não é advocacia</strong>, não presta consultoria jurídica formal,
+          não substitui profissionais regulamentados e não se apresenta como investigação policial.
+          O foco é construir um ambiente de privacidade e segurança com <strong>anonimização técnica responsável</strong>,
+          sem prometer “anonimato absoluto”.
+        </p>
+        <p class="mini-note">
+          Aviso: privacidade e segurança dependem também do comportamento do usuário, do dispositivo e do contexto.
+          A arquitetura reduz riscos e rastros, mas não elimina todas as possibilidades de exposição.
+        </p>
+<h2> "Então cabe a nós colorimos está tela de boas influências e experiências, para que somente assim o mundo se torne um lugar melhor" (LSP)</p>
+
+      </article>
+    </section>
+
+    <footer>
+      © <span id="y"></span> Lucas de Senna Poltozi • LSP Digital — privacidade, segurança e Direito Digital aplicado.
+    </footer>
+  </div>
+
+  <script>
+    // Ano automático
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Partículas leves (rede digital) — sem libs externas
+    const c = document.getElementById("fx");
+    const ctx = c.getContext("2d");
+    let W, H, dpr;
+
+    function resize(){
+      dpr = Math.max(1, window.devicePixelRatio || 1);
+      W = window.innerWidth; H = window.innerHeight;
+      c.style.width = W + "px";
+      c.style.height = H + "px";
+      c.width = Math.floor(W * dpr);
+      c.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const pts = Array.from({length: 70}, () => ({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      r: 1 + Math.random()*2,
+      vx: (-0.14 + Math.random()*0.28),
+      vy: (0.08 + Math.random()*0.25),
+      a: 0.10 + Math.random()*0.22
+    }));
+
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+
+      // pontos
+      for(const p of pts){
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < -20) p.x = W + 20;
+        if(p.x > W + 20) p.x = -20;
+        if(p.y > H + 20) p.y = -20;
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,42,42,${p.a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      // conexões
+      for(let i=0;i<pts.length;i++){
+        for(let j=i+1;j<pts.length;j++){
+          const a = pts[i], b = pts[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.hypot(dx,dy);
+          if(dist < 140){
+            const alpha = (1 - dist/140) * 0.18;
+            ctx.strokeStyle = `rgba(255,42,42,${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>
